@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@300;400;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* --- 1. FONTS --- */
+  --font-serif: "Merriweather", serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* --- 2. LIGHT MODE PALETTE --- */
+  /* Usage: bg-light-bg, text-light-text */
+  --color-light-bg: #f6ece3; /* Beige Background */
+  --color-light-surface: #ffffff; /* White Cards */
+  --color-light-text: #2d1e17; /* Dark Brown Text */
+  --color-light-muted: #9d8a7c; /* Muted Brown */
+  --color-light-border: #eaddd3; /* Light Beige Border */
+
+  /* --- 3. DARK MODE PALETTE --- */
+  /* Usage: bg-dark-bg, text-dark-text */
+  --color-dark-bg: #000000; /* Pure Black */
+  --color-dark-surface: #1a1a1a; /* Dark Granite */
+  --color-dark-text: #f6ece3; /* Off-White Text */
+  --color-dark-muted: #b7a7a9; /* Granite Grey */
+  --color-dark-border: #333333; /* Dark Border */
+
+  /* --- 4. BRAND ACCENT (Shared) --- */
+  /* Usage: bg-brand, text-brand */
+  --color-brand: #91766e; /* Forest Brown */
+  --color-brand-hover: #7a625c;
+}
+
+/* --- DARK MODE CONFIGURATION --- */
+/* This tells Tailwind to use the '.dark' class for dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --- BASE STYLES --- */
+body {
+  @apply bg-light-bg text-light-text transition-colors duration-300;
+}
+
+/* When the .dark class is added to HTML/Body, swap these variables */
+.dark body {
+  @apply bg-dark-bg text-dark-text;
+}
